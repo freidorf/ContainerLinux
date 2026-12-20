@@ -1,0 +1,46 @@
+
+[Exec]
+# Boot the container using systemd as PID 1
+Boot=yes
+
+# Disable user namespace UID/GID mapping.
+# Container users retain their host UID/GID mappings.
+PrivateUsers=no
+
+# Share host devices instead of creating a restricted private /dev.
+PrivateDevices=no
+
+# Grant all Linux capabilities to the container.
+Capability=all
+
+# Disable the system call filter.
+# Allows the container to use system calls normally restricted by the default filter.
+SystemCallFilter=
+
+[Files]
+# Expose the host GPU's DRM devices for hardware acceleration.
+Bind=/dev/dri
+
+# Expose input devices (keyboard, mouse, etc.)
+Bind=/dev/input
+
+# Expose host audio hardware devices.
+Bind=/dev/snd
+
+# Expose KVM for hardware virtualization access.
+Bind=/dev/kvm
+
+# Expose the host user's runtime directory as read-only.
+# Used as a reference point for accessing host desktop integration sockets.
+BindReadOnly=/run/user/1000:/run/host-runtime
+
+# Share the host PipeWire socket for audio integration.
+Bind=/run/user/1000/pipewire-0
+
+# Share the host PulseAudio-compatible socket.
+Bind=/run/user/1000/pulse
+
+[Network]
+# Disable network namespace isolation.
+# The container shares the host network namespace.
+Private=no

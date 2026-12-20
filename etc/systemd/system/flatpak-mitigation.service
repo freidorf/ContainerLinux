@@ -1,0 +1,11 @@
+[Unit]
+Description=Fix proc mounts for Flatpak inside nspawn
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/mount -t proc proc /mnt
+ExecStart=/usr/bin/mount -o remount,rw /proc/sys
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
