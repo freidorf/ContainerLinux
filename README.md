@@ -25,6 +25,9 @@ The current setup uses an Arch Linux container running on an Arch Linux host.
 - Host input device access.
 - Shared host kernel without traditional hardware virtualization.
 
+<img width="1366" height="768" alt="2" src="https://github.com/user-attachments/assets/41964099-b81d-4761-b6c8-abd3d83b1838" />
+
+
 ## Container Configuration
 
 The container is managed using `systemd-nspawn`.
